@@ -1,14 +1,175 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { Button } from "@/components/ui/button"
+import { TrustChips } from "@/components/TrustChips"
+import { RuntimeCard } from "@/components/RuntimeCard"
+import { ComparisonTable } from "@/components/ComparisonTable"
+import { ArrowRight, Users, FileText, MessageCircle, BarChart3 } from "lucide-react"
+
+const mockRuntimes = [
+  {
+    vendor: "OpenAI EU",
+    logo: "",
+    hostingType: "EU SaaS" as const,
+    regions: ["DE", "NL"],
+    models: ["GPT-4", "GPT-3.5"],
+    verified: true
+  },
+  {
+    vendor: "Anthropic EU", 
+    logo: "",
+    hostingType: "EU region" as const,
+    regions: ["FR", "IE"],
+    models: ["Claude 3.5", "Claude 3"],
+    verified: true
+  },
+  {
+    vendor: "Together AI",
+    logo: "",
+    hostingType: "EU SaaS" as const,
+    regions: ["DE", "NL", "SE"],
+    models: ["Llama 3.1", "Mixtral"],
+    verified: false
+  }
+]
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
-    </div>
-  );
-};
+    <div className="min-h-screen bg-gradient-hero">
+      {/* Hero Section */}
+      <section className="container mx-auto px-4 py-16 text-center">
+        <div className="max-w-4xl mx-auto">
+          <h1 className="font-heading text-4xl md:text-6xl font-bold text-foreground mb-6">
+            Which LLMs really run in Europe?
+          </h1>
+          <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto">
+            A community-maintained knowledge base of models and runtimes with EU data residency.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+            <Button variant="hero" size="lg" className="text-lg px-8 py-4">
+              Browse EU Runtimes
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+            <Button variant="outline" size="lg" className="text-lg px-8 py-4">
+              Contribute Data
+            </Button>
+          </div>
+          
+          <TrustChips />
+        </div>
+      </section>
 
-export default Index;
+      {/* Featured Runtimes */}
+      <section className="container mx-auto px-4 py-16">
+        <div className="text-center mb-12">
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
+            Featured EU Runtimes
+          </h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Verified providers offering LLM hosting with European data residency
+          </p>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {mockRuntimes.map((runtime, index) => (
+            <RuntimeCard key={index} {...runtime} />
+          ))}
+        </div>
+      </section>
+
+      {/* Model Comparison Teaser */}
+      <section className="container mx-auto px-4 py-16">
+        <div className="text-center mb-12">
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
+            Model Comparison
+          </h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Compare performance, pricing, and availability across EU-hosted models
+          </p>
+        </div>
+        
+        <div className="max-w-4xl mx-auto">
+          <ComparisonTable />
+        </div>
+      </section>
+
+      {/* How We Verify */}
+      <section className="container mx-auto px-4 py-16">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-6">
+            How We Verify
+          </h2>
+          <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
+            Our methodology combines public documentation analysis, Data Processing Agreements (DPAs) review, 
+            and community submissions to ensure accuracy and transparency.
+          </p>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+            <div className="text-center">
+              <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
+                <FileText className="h-6 w-6 text-primary" />
+              </div>
+              <h3 className="font-heading font-semibold text-lg mb-2">Public Docs</h3>
+              <p className="text-muted-foreground text-sm">Official documentation and compliance statements</p>
+            </div>
+            
+            <div className="text-center">
+              <div className="w-12 h-12 mx-auto mb-4 bg-accent/10 rounded-lg flex items-center justify-center">
+                <BarChart3 className="h-6 w-6 text-accent" />
+              </div>
+              <h3 className="font-heading font-semibold text-lg mb-2">DPA Analysis</h3>
+              <p className="text-muted-foreground text-sm">Data Processing Agreements and GDPR compliance</p>
+            </div>
+            
+            <div className="text-center">
+              <div className="w-12 h-12 mx-auto mb-4 bg-success/10 rounded-lg flex items-center justify-center">
+                <Users className="h-6 w-6 text-success" />
+              </div>
+              <h3 className="font-heading font-semibold text-lg mb-2">Community</h3>
+              <p className="text-muted-foreground text-sm">Verified submissions from the community</p>
+            </div>
+          </div>
+          
+          <Button variant="accent" size="lg">
+            <MessageCircle className="mr-2 h-5 w-5" />
+            Contribute a Vendor
+          </Button>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-border bg-card/50 backdrop-blur-sm">
+        <div className="container mx-auto px-4 py-12">
+          <div className="text-center">
+            <h3 className="font-heading font-bold text-xl text-card-foreground mb-4">
+              EU LLM Hosting Tracker
+            </h3>
+            <p className="text-muted-foreground mb-6 max-w-md mx-auto">
+              Open, community-driven knowledge base for EU data residency in AI.
+            </p>
+            
+            <div className="flex flex-wrap justify-center gap-6 text-sm">
+              <button className="text-muted-foreground hover:text-primary transition-colors">
+                About
+              </button>
+              <button className="text-muted-foreground hover:text-primary transition-colors">
+                Methodology
+              </button>
+              <button className="text-muted-foreground hover:text-primary transition-colors">
+                Contact
+              </button>
+              <button className="text-muted-foreground hover:text-primary transition-colors">
+                Update Log
+              </button>
+            </div>
+            
+            <div className="mt-6 pt-6 border-t border-border text-xs text-muted-foreground">
+              <p>Community-maintained • Open source • Updated regularly</p>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  )
+}
+
+export default Index
