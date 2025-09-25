@@ -295,12 +295,8 @@ export const ProvidersTable = () => {
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle className="font-heading text-2xl">LLM Providers</CardTitle>
-        <CardDescription>
-          An overview of major LLM infrastructure and hosting providers with a focus on their presence in Europe.
-        </CardDescription>
-        <div className="mt-4">
+      <CardContent className="pt-6">
+        <div className="mb-4">
           <Input
             placeholder="Search providers..."
             value={filter}
@@ -308,8 +304,6 @@ export const ProvidersTable = () => {
             className="max-w-sm"
           />
         </div>
-      </CardHeader>
-      <CardContent>
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
