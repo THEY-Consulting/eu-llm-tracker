@@ -478,7 +478,7 @@ export const ProvidersTable = () => {
                   </TableCell>
                   <TableCell>
                     <Badge variant={provider.subjectToUSLaw ? "warning" : "success"} className="text-xs">
-                      {provider.subjectToUSLaw ? "🇺🇸 Subject to US law" : "🇪🇺 Not subject to US law"}
+                      {provider.subjectToUSLaw ? "🇺🇸 US Law" : "🇪🇺 Not under US law"}
                     </Badge>
                   </TableCell>
                   <TableCell className="text-sm text-muted-foreground max-w-xs">
