@@ -421,7 +421,7 @@ export const ProvidersTable = () => {
                       onClick={() => handleSort('subjectToUSLaw')}
                       className="p-0 h-auto font-medium hover:bg-transparent"
                     >
-                      US Law
+                      US Law / CLOUD Act
                       <ArrowUpDown className="ml-1 h-3 w-3" />
                     </Button>
                     <Tooltip>
@@ -478,7 +478,7 @@ export const ProvidersTable = () => {
                   </TableCell>
                   <TableCell>
                     <Badge variant={provider.subjectToUSLaw ? "warning" : "success"} className="text-xs">
-                      {provider.subjectToUSLaw ? "🇺🇸 US Law" : "🇪🇺 Not under US law"}
+                      {provider.subjectToUSLaw ? "🇺🇸 US Law" : "🇪🇺 Not US law"}
                     </Badge>
                   </TableCell>
                   <TableCell className="text-sm text-muted-foreground max-w-xs">
