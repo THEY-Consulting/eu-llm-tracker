@@ -9,7 +9,7 @@ export const TrustChips = () => {
   ]
 
   return (
-    <div className="flex flex-wrap gap-3">
+    <div className="flex flex-wrap gap-3 justify-center">
       {chips.map(({ icon: Icon, label }) => (
         <Badge key={label} variant="trust" className="flex items-center gap-1.5 px-3 py-2">
           <Icon className="h-3 w-3" />
