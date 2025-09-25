@@ -13,6 +13,8 @@ const badgeVariants = cva(
         destructive: "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80",
         outline: "text-foreground",
         trust: "border-transparent bg-success text-success-foreground hover:bg-success/80",
+        success: "border-transparent bg-success text-success-foreground hover:bg-success/80",
+        warning: "border-transparent bg-warning text-warning-foreground hover:bg-warning/80",
         eu: "border-transparent bg-primary text-primary-foreground text-[10px] px-2 py-1",
         region: "border-card-border bg-card text-card-foreground text-[10px] px-2 py-1 hover:bg-muted",
         hosting: "border-transparent bg-accent text-accent-foreground text-[10px] px-2 py-1",

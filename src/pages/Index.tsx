@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button"
 import { TrustChips } from "@/components/TrustChips"
 import { RuntimeCard } from "@/components/RuntimeCard"
 import { ComparisonTable } from "@/components/ComparisonTable"
+import { ProvidersTable } from "@/components/ProvidersTable"
 import { ArrowRight, Users, FileText, MessageCircle, BarChart3 } from "lucide-react"
 
 const mockRuntimes = [
@@ -74,6 +75,11 @@ const Index = () => {
             <RuntimeCard key={index} {...runtime} />
           ))}
         </div>
+      </section>
+
+      {/* LLM Providers */}
+      <section className="container mx-auto px-4 py-16">
+        <ProvidersTable />
       </section>
 
       {/* Model Comparison Teaser */}
