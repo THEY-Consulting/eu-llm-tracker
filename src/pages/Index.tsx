@@ -61,122 +61,34 @@ const Index = () => {
 
       {/* Why EU Section */}
       <section className="container mx-auto px-4 py-16">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            {/* Text Content */}
-            <div>
-              <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-6">
-                Why run your LLM in the EU?
-              </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-                European businesses and developers increasingly choose EU-based LLM providers to ensure 
-                data residency and GDPR compliance while reducing exposure to US CLOUD Act jurisdiction. 
-                EU hosting also delivers lower latency for European users and aligns with upcoming 
-                EU AI Act requirements. By supporting the European AI ecosystem, organizations can 
-                maintain sovereignty over their data while accessing cutting-edge AI capabilities.
-              </p>
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-6">
+            Why run your LLM in the EU?
+          </h2>
+          <p className="text-lg text-muted-foreground leading-relaxed mb-8">
+            European businesses and developers increasingly choose EU-based LLM providers to ensure 
+            data residency and GDPR compliance while reducing exposure to US CLOUD Act jurisdiction. 
+            EU hosting also delivers lower latency for European users and aligns with upcoming 
+            EU AI Act requirements. By supporting the European AI ecosystem, organizations can 
+            maintain sovereignty over their data while accessing cutting-edge AI capabilities.
+          </p>
+          
+          {/* Compliance Badges */}
+          <div className="flex flex-wrap justify-center gap-3">
+            <div className="px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium border border-primary/20">
+              GDPR
             </div>
-            
-            {/* Visual Elements */}
-            <div className="flex justify-center lg:justify-end">
-              <div className="relative">
-                {/* Europe Map with Connected Nodes */}
-                <div className="w-80 h-64 mx-auto">
-                  <svg 
-                    viewBox="0 0 320 200" 
-                    className="w-full h-full" 
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    {/* Europe Outline - Simplified */}
-                    <path
-                      d="M50 80 Q60 60 80 65 Q100 50 130 55 Q160 45 190 50 Q220 55 240 70 Q260 80 270 100 Q275 120 265 140 Q250 160 220 165 Q180 170 140 165 Q100 160 70 150 Q50 130 45 110 Q40 90 50 80 Z"
-                      fill="none"
-                      stroke="hsl(var(--border))"
-                      strokeWidth="1.5"
-                      className="opacity-30"
-                    />
-                    
-                    {/* Connection Lines */}
-                    <g className="opacity-60">
-                      {/* Berlin to Paris */}
-                      <line x1="160" y1="85" x2="120" y2="105" stroke="hsl(var(--primary))" strokeWidth="1" className="animate-pulse" strokeDasharray="2,2" />
-                      {/* Paris to Amsterdam */}
-                      <line x1="120" y1="105" x2="135" y2="75" stroke="hsl(var(--primary))" strokeWidth="1" className="animate-pulse" strokeDasharray="2,2" />
-                      {/* Berlin to Stockholm */}
-                      <line x1="160" y1="85" x2="175" y2="55" stroke="hsl(var(--primary))" strokeWidth="1" className="animate-pulse" strokeDasharray="2,2" />
-                      {/* Paris to Madrid */}
-                      <line x1="120" y1="105" x2="95" y2="135" stroke="hsl(var(--primary))" strokeWidth="1" className="animate-pulse" strokeDasharray="2,2" />
-                      {/* Berlin to Vienna */}
-                      <line x1="160" y1="85" x2="170" y2="110" stroke="hsl(var(--primary))" strokeWidth="1" className="animate-pulse" strokeDasharray="2,2" />
-                      {/* Amsterdam to Frankfurt */}
-                      <line x1="135" y1="75" x2="145" y2="90" stroke="hsl(var(--primary))" strokeWidth="1" className="animate-pulse" strokeDasharray="2,2" />
-                    </g>
-                    
-                    {/* City Nodes */}
-                    <g>
-                      {/* Berlin */}
-                      <circle cx="160" cy="85" r="4" fill="hsl(var(--primary))" className="animate-pulse">
-                        <animate attributeName="r" values="4;6;4" dur="3s" repeatCount="indefinite" />
-                      </circle>
-                      
-                      {/* Paris */}
-                      <circle cx="120" cy="105" r="4" fill="hsl(var(--accent))" className="animate-pulse">
-                        <animate attributeName="r" values="4;6;4" dur="2.5s" repeatCount="indefinite" />
-                      </circle>
-                      
-                      {/* Amsterdam */}
-                      <circle cx="135" cy="75" r="3" fill="hsl(var(--success))" className="animate-pulse">
-                        <animate attributeName="r" values="3;5;3" dur="2.8s" repeatCount="indefinite" />
-                      </circle>
-                      
-                      {/* Stockholm */}
-                      <circle cx="175" cy="55" r="3" fill="hsl(var(--primary))" className="animate-pulse">
-                        <animate attributeName="r" values="3;5;3" dur="3.2s" repeatCount="indefinite" />
-                      </circle>
-                      
-                      {/* Madrid */}
-                      <circle cx="95" cy="135" r="3" fill="hsl(var(--accent))" className="animate-pulse">
-                        <animate attributeName="r" values="3;5;3" dur="2.7s" repeatCount="indefinite" />
-                      </circle>
-                      
-                      {/* Vienna */}
-                      <circle cx="170" cy="110" r="3" fill="hsl(var(--success))" className="animate-pulse">
-                        <animate attributeName="r" values="3;5;3" dur="3.1s" repeatCount="indefinite" />
-                      </circle>
-                      
-                      {/* Frankfurt */}
-                      <circle cx="145" cy="90" r="3" fill="hsl(var(--primary))" className="animate-pulse">
-                        <animate attributeName="r" values="3;5;3" dur="2.9s" repeatCount="indefinite" />
-                      </circle>
-                    </g>
-                    
-                    {/* Data Flow Animation */}
-                    <g className="opacity-40">
-                      <circle r="2" fill="hsl(var(--primary))">
-                        <animateMotion dur="4s" repeatCount="indefinite">
-                          <path d="M160 85 Q140 95 120 105" />
-                        </animateMotion>
-                      </circle>
-                      <circle r="1.5" fill="hsl(var(--accent))">
-                        <animateMotion dur="3.5s" repeatCount="indefinite">
-                          <path d="M135 75 Q150 80 160 85" />
-                        </animateMotion>
-                      </circle>
-                    </g>
-                  </svg>
-                </div>
-                
-                {/* City Labels */}
-                <div className="flex justify-center gap-4 mt-4 text-xs text-muted-foreground">
-                  <span>Berlin</span>
-                  <span>•</span>
-                  <span>Paris</span>
-                  <span>•</span>
-                  <span>Amsterdam</span>
-                  <span>•</span>
-                  <span>Stockholm</span>
-                </div>
-              </div>
+            <div className="px-4 py-2 bg-accent/10 text-accent rounded-full text-sm font-medium border border-accent/20">
+              AI Act
+            </div>
+            <div className="px-4 py-2 bg-success/10 text-success rounded-full text-sm font-medium border border-success/20">
+              Data Residency
+            </div>
+            <div className="px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium border border-primary/20">
+              Low Latency
+            </div>
+            <div className="px-4 py-2 bg-muted/50 text-muted-foreground rounded-full text-sm font-medium border border-border">
+              EU Sovereignty
             </div>
           </div>
         </div>
