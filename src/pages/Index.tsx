@@ -59,6 +59,80 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Why EU Section */}
+      <section className="container mx-auto px-4 py-16">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            {/* Text Content */}
+            <div>
+              <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-6">
+                Why run your LLM in the EU?
+              </h2>
+              <p className="text-lg text-muted-foreground leading-relaxed mb-8">
+                European businesses and developers increasingly choose EU-based LLM providers to ensure 
+                data residency and GDPR compliance while reducing exposure to US CLOUD Act jurisdiction. 
+                EU hosting also delivers lower latency for European users and aligns with upcoming 
+                EU AI Act requirements. By supporting the European AI ecosystem, organizations can 
+                maintain sovereignty over their data while accessing cutting-edge AI capabilities.
+              </p>
+            </div>
+            
+            {/* Visual Elements */}
+            <div className="flex justify-center lg:justify-end">
+              <div className="relative">
+                {/* EU Shield */}
+                <div className="w-32 h-32 mx-auto mb-4 bg-gradient-to-br from-primary/20 to-accent/20 rounded-2xl flex items-center justify-center border border-primary/20 shadow-lg">
+                  <div className="relative">
+                    {/* EU Stars Pattern */}
+                    <div className="w-16 h-16 relative">
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="w-12 h-8 relative">
+                          {/* Simplified EU stars */}
+                          <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-primary rounded-full"></div>
+                          <div className="absolute top-1 right-0 w-1 h-1 bg-primary rounded-full"></div>
+                          <div className="absolute top-3 right-0 w-1 h-1 bg-primary rounded-full"></div>
+                          <div className="absolute bottom-1 right-0 w-1 h-1 bg-primary rounded-full"></div>
+                          <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-primary rounded-full"></div>
+                          <div className="absolute bottom-1 left-0 w-1 h-1 bg-primary rounded-full"></div>
+                          <div className="absolute top-3 left-0 w-1 h-1 bg-primary rounded-full"></div>
+                          <div className="absolute top-1 left-0 w-1 h-1 bg-primary rounded-full"></div>
+                          <div className="absolute top-2 left-2 w-1 h-1 bg-primary rounded-full"></div>
+                          <div className="absolute top-2 right-2 w-1 h-1 bg-primary rounded-full"></div>
+                          <div className="absolute bottom-2 right-2 w-1 h-1 bg-primary rounded-full"></div>
+                          <div className="absolute bottom-2 left-2 w-1 h-1 bg-primary rounded-full"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Supporting Icons */}
+                <div className="flex justify-center gap-6 mt-6">
+                  <div className="flex flex-col items-center">
+                    <div className="w-8 h-8 bg-success/10 rounded-lg flex items-center justify-center mb-2">
+                      <div className="w-4 h-4 bg-success rounded-full"></div>
+                    </div>
+                    <span className="text-xs text-muted-foreground">GDPR</span>
+                  </div>
+                  <div className="flex flex-col items-center">
+                    <div className="w-8 h-8 bg-accent/10 rounded-lg flex items-center justify-center mb-2">
+                      <div className="w-4 h-4 bg-accent rounded-full animate-pulse"></div>
+                    </div>
+                    <span className="text-xs text-muted-foreground">Low Latency</span>
+                  </div>
+                  <div className="flex flex-col items-center">
+                    <div className="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center mb-2">
+                      <div className="w-4 h-4 bg-primary rounded-full"></div>
+                    </div>
+                    <span className="text-xs text-muted-foreground">AI Act</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Featured Runtimes */}
       <section className="container mx-auto px-4 py-16">
         <div className="text-center mb-12">
