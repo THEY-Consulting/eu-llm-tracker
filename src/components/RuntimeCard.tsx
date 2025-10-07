@@ -5,13 +5,14 @@ import { ExternalLink } from "lucide-react"
 interface RuntimeCardProps {
   vendor: string
   logo: string
+  comment: string
   hostingType: "EU SaaS" | "EU region" | "On-prem"
   regions: string[]
   models: string[]
   verified: boolean
 }
 
-export const RuntimeCard = ({ vendor, logo, hostingType, regions, models, verified }: RuntimeCardProps) => {
+export const RuntimeCard = ({ vendor, logo, comment, hostingType, regions, models, verified }: RuntimeCardProps) => {
   const getHostingVariant = (type: string) => {
     switch (type) {
       case "EU SaaS": return "eu"
@@ -36,7 +37,10 @@ export const RuntimeCard = ({ vendor, logo, hostingType, regions, models, verifi
         </div>
         <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
       </div>
-      
+
+      <div className="mb-4">
+        <p className="text-sm text-muted-foreground">{comment}</p>
+      </div>
       <div className="space-y-3">
         <div>
           <p className="text-sm font-medium text-muted-foreground mb-2">Regions</p>
@@ -48,13 +52,13 @@ export const RuntimeCard = ({ vendor, logo, hostingType, regions, models, verifi
             ))}
           </div>
         </div>
-        
+
         <div>
           <p className="text-sm font-medium text-muted-foreground mb-2">Models</p>
           <p className="text-sm text-card-foreground">{models.join(", ")}</p>
         </div>
       </div>
-      
+
       {verified && (
         <div className="mt-4 pt-3 border-t border-card-border">
           <Badge variant="trust" className="text-xs">
