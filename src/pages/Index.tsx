@@ -5,6 +5,7 @@ import { ComparisonTable } from "@/components/ComparisonTable"
 import { ProvidersTable } from "@/components/ProvidersTable"
 import { Card, CardContent } from "@/components/ui/card"
 import { ArrowRight, Users, FileText, MessageCircle, BarChart3, Database, ShieldCheck, Ban, Zap, Sprout, Lock } from "lucide-react"
+import theyLogo from "@/assets/they-consulting-logo.png"
 
 const mockRuntimes = [
   {
@@ -153,11 +154,11 @@ const Index = () => {
             <div className="flex flex-col md:flex-row items-center gap-8">
               {/* Logo space */}
               <div className="flex-shrink-0">
-                <div className="w-24 h-24 bg-muted/50 rounded-xl border border-border/30 flex items-center justify-center">
-                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                    <span className="text-primary font-bold text-xl">[T]</span>
-                  </div>
-                </div>
+                <img 
+                  src={theyLogo} 
+                  alt="they Consulting logo" 
+                  className="w-24 h-24 rounded-xl"
+                />
               </div>
 
               {/* Content */}
