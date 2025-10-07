@@ -50,7 +50,12 @@ const Index = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <Button variant="hero" size="lg" className="text-lg px-8 py-4">
+            <Button 
+              variant="hero" 
+              size="lg" 
+              className="text-lg px-8 py-4"
+              onClick={() => document.getElementById('providers')?.scrollIntoView({ behavior: 'smooth' })}
+            >
               Browse EU Runtimes
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
@@ -128,7 +133,7 @@ const Index = () => {
       </section>
 
       {/* LLM Providers */}
-      <section className="container mx-auto px-4 py-16">
+      <section id="providers" className="container mx-auto px-4 py-16">
         <div className="text-center mb-12">
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
             LLM Hosting Providers
