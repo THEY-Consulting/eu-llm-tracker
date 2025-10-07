@@ -600,6 +600,21 @@ export const ProvidersTable = () => {
                   </TableCell>
                   <TableCell className="text-sm text-muted-foreground max-w-xs">
                     {provider.comment}
+                    {provider.links.length > 0 && (
+                      <span className="ml-1">
+                        {provider.links.map((link, index) => (
+                          <a
+                            key={index}
+                            href={link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-blue-600 hover:text-blue-800 hover:underline ml-1"
+                          >
+                            [{index}]
+                          </a>
+                        ))}
+                      </span>
+                    )}
                   </TableCell>
                 </TableRow>
               ))}
