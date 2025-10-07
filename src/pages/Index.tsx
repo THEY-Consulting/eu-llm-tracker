@@ -70,72 +70,60 @@ const Index = () => {
             Why run your LLM in the EU?
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 max-w-5xl mx-auto">
-            <Card className="text-center">
-              <CardContent className="pt-6">
-                <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
-                  <Database className="h-6 w-6 text-primary" />
-                </div>
-                <p className="text-sm text-muted-foreground">
-                  Ensure <strong>data residency</strong> within the European Union
-                </p>
-              </CardContent>
-            </Card>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+            <div className="text-center">
+              <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
+                <Database className="h-6 w-6 text-primary" />
+              </div>
+              <p className="text-muted-foreground text-sm">
+                Ensure <strong>data residency</strong> within the European Union
+              </p>
+            </div>
 
-            <Card className="text-center">
-              <CardContent className="pt-6">
-                <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
-                  <ShieldCheck className="h-6 w-6 text-primary" />
-                </div>
-                <p className="text-sm text-muted-foreground">
-                  Maintain <strong>GDPR compliance</strong> and prepare for <strong>AI Act</strong> requirements
-                </p>
-              </CardContent>
-            </Card>
+            <div className="text-center">
+              <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
+                <ShieldCheck className="h-6 w-6 text-primary" />
+              </div>
+              <p className="text-muted-foreground text-sm">
+                Maintain <strong>GDPR compliance</strong> and prepare for <strong>AI Act</strong> requirements
+              </p>
+            </div>
 
-            <Card className="text-center">
-              <CardContent className="pt-6">
-                <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
-                  <Ban className="h-6 w-6 text-primary" />
-                </div>
-                <p className="text-sm text-muted-foreground">
-                  Avoid exposure to <strong>U.S. CLOUD Act</strong> jurisdiction, if relevant
-                </p>
-              </CardContent>
-            </Card>
+            <div className="text-center">
+              <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
+                <Ban className="h-6 w-6 text-primary" />
+              </div>
+              <p className="text-muted-foreground text-sm">
+                Avoid exposure to <strong>U.S. CLOUD Act</strong> jurisdiction, if relevant
+              </p>
+            </div>
 
-            <Card className="text-center">
-              <CardContent className="pt-6">
-                <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
-                  <Zap className="h-6 w-6 text-primary" />
-                </div>
-                <p className="text-sm text-muted-foreground">
-                  Benefit from <strong>lower latency</strong> for European users
-                </p>
-              </CardContent>
-            </Card>
+            <div className="text-center">
+              <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
+                <Zap className="h-6 w-6 text-primary" />
+              </div>
+              <p className="text-muted-foreground text-sm">
+                Benefit from <strong>lower latency</strong> for European users
+              </p>
+            </div>
 
-            <Card className="text-center">
-              <CardContent className="pt-6">
-                <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
-                  <Sprout className="h-6 w-6 text-primary" />
-                </div>
-                <p className="text-sm text-muted-foreground">
-                  Support the <strong>European AI ecosystem</strong> and local innovation
-                </p>
-              </CardContent>
-            </Card>
+            <div className="text-center">
+              <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
+                <Sprout className="h-6 w-6 text-primary" />
+              </div>
+              <p className="text-muted-foreground text-sm">
+                Support the <strong>European AI ecosystem</strong> and local innovation
+              </p>
+            </div>
 
-            <Card className="text-center">
-              <CardContent className="pt-6">
-                <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
-                  <Lock className="h-6 w-6 text-primary" />
-                </div>
-                <p className="text-sm text-muted-foreground">
-                  Preserve <strong>data sovereignty</strong> while accessing <strong>state-of-the-art AI models</strong>
-                </p>
-              </CardContent>
-            </Card>
+            <div className="text-center">
+              <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
+                <Lock className="h-6 w-6 text-primary" />
+              </div>
+              <p className="text-muted-foreground text-sm">
+                Preserve <strong>data sovereignty</strong> while accessing <strong>state-of-the-art AI models</strong>
+              </p>
+            </div>
           </div>
 
           {/* Compliance Badges */}
