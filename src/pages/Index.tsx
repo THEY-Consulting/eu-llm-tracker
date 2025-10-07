@@ -75,54 +75,48 @@ const Index = () => {
               <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
                 <Database className="h-6 w-6 text-primary" />
               </div>
-              <p className="text-muted-foreground text-sm">
-                Ensure <strong>data residency</strong> within the European Union
-              </p>
+              <h3 className="font-heading font-semibold text-lg mb-2">Data Residency</h3>
+              <p className="text-muted-foreground text-sm">Ensure data residency within the European Union</p>
             </div>
 
             <div className="text-center">
               <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
                 <ShieldCheck className="h-6 w-6 text-primary" />
               </div>
-              <p className="text-muted-foreground text-sm">
-                Maintain <strong>GDPR compliance</strong> and prepare for <strong>AI Act</strong> requirements
-              </p>
+              <h3 className="font-heading font-semibold text-lg mb-2">GDPR & AI Act</h3>
+              <p className="text-muted-foreground text-sm">Maintain GDPR compliance and prepare for AI Act requirements</p>
             </div>
 
             <div className="text-center">
               <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
                 <Ban className="h-6 w-6 text-primary" />
               </div>
-              <p className="text-muted-foreground text-sm">
-                Avoid exposure to <strong>U.S. CLOUD Act</strong> jurisdiction, if relevant
-              </p>
+              <h3 className="font-heading font-semibold text-lg mb-2">No U.S. CLOUD Act</h3>
+              <p className="text-muted-foreground text-sm">Avoid exposure to U.S. CLOUD Act jurisdiction, if relevant</p>
             </div>
 
             <div className="text-center">
               <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
                 <Zap className="h-6 w-6 text-primary" />
               </div>
-              <p className="text-muted-foreground text-sm">
-                Benefit from <strong>lower latency</strong> for European users
-              </p>
+              <h3 className="font-heading font-semibold text-lg mb-2">Lower Latency</h3>
+              <p className="text-muted-foreground text-sm">Benefit from lower latency for European users</p>
             </div>
 
             <div className="text-center">
               <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
                 <Sprout className="h-6 w-6 text-primary" />
               </div>
-              <p className="text-muted-foreground text-sm">
-                Support the <strong>European AI ecosystem</strong> and local innovation
-              </p>
+              <h3 className="font-heading font-semibold text-lg mb-2">EU AI Ecosystem</h3>
+              <p className="text-muted-foreground text-sm">Support the European AI ecosystem and local innovation</p>
             </div>
 
             <div className="text-center">
               <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
                 <Lock className="h-6 w-6 text-primary" />
               </div>
-              <p className="text-muted-foreground text-sm">
-                Preserve <strong>data sovereignty</strong> while accessing <strong>state-of-the-art AI models</strong>
-              </p>
+              <h3 className="font-heading font-semibold text-lg mb-2">Data Sovereignty</h3>
+              <p className="text-muted-foreground text-sm">Preserve data sovereignty while accessing state-of-the-art AI models</p>
             </div>
           </div>
 
