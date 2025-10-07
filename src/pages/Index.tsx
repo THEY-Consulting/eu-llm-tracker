@@ -7,28 +7,31 @@ import { ArrowRight, Users, FileText, MessageCircle, BarChart3 } from "lucide-re
 
 const mockRuntimes = [
   {
-    vendor: "OpenAI EU",
+    vendor: "Azure with OpenAI models",
     logo: "",
-    hostingType: "EU SaaS" as const,
-    regions: ["DE", "NL"],
-    models: ["GPT-4", "GPT-3.5"],
+    comment: "Microsoft Azure is one of the major cloud providers on the market. The company is headquartered in the US but allows to run LLMs privately in EU regions. Azure offers OpenAI's models which are among the best LLMs available.",
+    hostingType: "US cloud with EU regions" as const,
+    regions: ["US", "EU", "Global"],
+    models: ["GPT-5", "GPT-4"],
     verified: true
   },
   {
-    vendor: "Anthropic EU", 
+    vendor: "Mistral AI",
     logo: "",
-    hostingType: "EU region" as const,
+    comment: "French AI company Mistral AI is considered by some to be Europe's hope for having a local, competitive AI champion. They offer their own LLMs through an API, fully hosted in Europe ",
+    hostingType: "Full European LLM offering" as const,
+    regions: ["EU", "US"],
+    models: ["Mistral models"],
+    verified: true
+  },
+  {
+    vendor: "IONOS Cloud",
+    logo: "",
+    comment: "IONOS is based in Germany and offers easy LLM access via an API, paid per million tokens. Models include a selection of major open source models at different pricing levels",
+    hostingType: "Run open source models in EU" as const,
     regions: ["FR", "IE"],
-    models: ["Claude 3.5", "Claude 3"],
+    models: ["Llama 3 models", "gpt-oss-120b", "Mistral models"],
     verified: true
-  },
-  {
-    vendor: "Together AI",
-    logo: "",
-    hostingType: "EU SaaS" as const,
-    regions: ["DE", "NL", "SE"],
-    models: ["Llama 3.1", "Mixtral"],
-    verified: false
   }
 ]
 
@@ -42,9 +45,9 @@ const Index = () => {
             Which LLMs really run in Europe?
           </h1>
           <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-            A community-maintained knowledge base of models and runtimes with EU data residency.
+            A knowledge base of models and runtimes with EU data residency.
           </p>
-          
+
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
             <Button variant="hero" size="lg" className="text-lg px-8 py-4">
               Browse EU Runtimes
@@ -54,7 +57,7 @@ const Index = () => {
               Contribute Data
             </Button>
           </div>
-          
+
           <TrustChips />
         </div>
       </section>
@@ -65,14 +68,34 @@ const Index = () => {
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-6">
             Why run your LLM in the EU?
           </h2>
-          <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-            European businesses and developers increasingly choose EU-based LLM providers to ensure 
-            data residency and GDPR compliance while reducing exposure to US CLOUD Act jurisdiction. 
-            EU hosting also delivers lower latency for European users and aligns with upcoming 
-            EU AI Act requirements. By supporting the European AI ecosystem, organizations can 
-            maintain sovereignty over their data while accessing cutting-edge AI capabilities.
-          </p>
-          
+
+          <ul className="text-left max-w-2xl mx-auto mb-8 space-y-3 text-lg text-muted-foreground">
+            <li className="flex items-start gap-3">
+              <span className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
+              <span>Ensure <strong>data residency</strong> within the European Union</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
+              <span>Maintain <strong>GDPR compliance</strong> and prepare for <strong>AI Act</strong> requirements</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
+              <span>Avoid exposure to <strong>U.S. CLOUD Act</strong> jurisdiction, if relevant</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
+              <span>Benefit from <strong>lower latency</strong> for European users</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
+              <span>Support the <strong>European AI ecosystem</strong> and local innovation</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
+              <span>Preserve <strong>data sovereignty</strong> while accessing <strong>state-of-the-art AI models</strong></span>
+            </li>
+          </ul>
+
           {/* Compliance Badges */}
           <div className="flex flex-wrap justify-center gap-3">
             <div className="px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium border border-primary/20">
@@ -101,10 +124,10 @@ const Index = () => {
             Featured EU Runtimes
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Verified providers offering LLM hosting with European data residency
+            Not sure which provider to choose? We have highlighted three proven options to consider when getting started.
           </p>
         </div>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {mockRuntimes.map((runtime, index) => (
             <RuntimeCard key={index} {...runtime} />
@@ -116,13 +139,13 @@ const Index = () => {
       <section className="container mx-auto px-4 py-16">
         <div className="text-center mb-12">
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
-            LLM Providers
+            LLM Hosting Providers
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            An overview of major LLM infrastructure and hosting providers with a focus on their presence in Europe.
+            An overview of LLM infrastructure and hosting providers that offer European compute or data residency.
           </p>
         </div>
-        
+
         <ProvidersTable />
       </section>
 
@@ -136,7 +159,7 @@ const Index = () => {
             Compare performance, pricing, and availability across EU-hosted models
           </p>
         </div>
-        
+
         <div className="max-w-4xl mx-auto">
           <ComparisonTable />
         </div>
@@ -149,10 +172,10 @@ const Index = () => {
             How We Verify
           </h2>
           <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Our methodology combines public documentation analysis, Data Processing Agreements (DPAs) review, 
+            Our methodology combines public documentation analysis, Data Processing Agreements (DPAs) review,
             and community submissions to ensure accuracy and transparency.
           </p>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
             <div className="text-center">
               <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
@@ -161,7 +184,7 @@ const Index = () => {
               <h3 className="font-heading font-semibold text-lg mb-2">Public Docs</h3>
               <p className="text-muted-foreground text-sm">Official documentation and compliance statements</p>
             </div>
-            
+
             <div className="text-center">
               <div className="w-12 h-12 mx-auto mb-4 bg-accent/10 rounded-lg flex items-center justify-center">
                 <BarChart3 className="h-6 w-6 text-accent" />
@@ -169,7 +192,7 @@ const Index = () => {
               <h3 className="font-heading font-semibold text-lg mb-2">DPA Analysis</h3>
               <p className="text-muted-foreground text-sm">Data Processing Agreements and GDPR compliance</p>
             </div>
-            
+
             <div className="text-center">
               <div className="w-12 h-12 mx-auto mb-4 bg-success/10 rounded-lg flex items-center justify-center">
                 <Users className="h-6 w-6 text-success" />
@@ -178,7 +201,7 @@ const Index = () => {
               <p className="text-muted-foreground text-sm">Verified submissions from the community</p>
             </div>
           </div>
-          
+
           <Button variant="accent" size="lg">
             <MessageCircle className="mr-2 h-5 w-5" />
             Contribute a Vendor
@@ -199,7 +222,7 @@ const Index = () => {
                   </div>
                 </div>
               </div>
-              
+
               {/* Content */}
               <div className="flex-1 text-center md:text-left">
                 <h3 className="font-heading text-2xl font-bold text-foreground mb-4">
@@ -230,7 +253,7 @@ const Index = () => {
             <p className="text-muted-foreground mb-6 max-w-md mx-auto">
               Open, community-driven knowledge base for EU data residency in AI.
             </p>
-            
+
             <div className="flex flex-wrap justify-center gap-6 text-sm">
               <button className="text-muted-foreground hover:text-primary transition-colors">
                 About
@@ -245,7 +268,7 @@ const Index = () => {
                 Update Log
               </button>
             </div>
-            
+
             <div className="mt-6 pt-6 border-t border-border text-xs text-muted-foreground">
               <p>Community-maintained • Open source • Updated regularly</p>
             </div>
