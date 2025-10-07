@@ -144,7 +144,7 @@ const Index = () => {
       {/* Company Promotion */}
       <section className="container mx-auto px-4 py-16" >
         <div className="max-w-4xl mx-auto">
-          <div className="bg-gradient-subtle/50 backdrop-blur-sm rounded-2xl p-8 shadow-elegant border border-border/20">
+          <div className="bg-card rounded-2xl p-8 shadow-md border border-border/10">
             <div className="flex flex-col md:flex-row items-center gap-8">
               {/* Logo space */}
               <div className="flex-shrink-0">
