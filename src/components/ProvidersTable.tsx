@@ -1,14 +1,15 @@
 import { useState, useMemo } from "react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Badge } from "@/components/ui/badge"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import { Info, ArrowUpDown } from "lucide-react"
+import { Info, ArrowUpDown, ExternalLink } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 interface Provider {
   provider: string
+  website: string
   companyHQ: string
   hqFlag: string
   computeRegions: string[]
@@ -21,7 +22,188 @@ interface Provider {
 
 const mockProviders: Provider[] = [
   {
+    provider: "OVHcloud",
+    website: "https://www.ovhcloud.com",
+    companyHQ: "France",
+    hqFlag: "🇫🇷",
+    computeRegions: ["FR", "DE", "UK", "PL", "CA"],
+    regionFlags: ["🇫🇷", "🇩🇪", "🇬🇧", "🇵🇱", "🇨🇦"],
+    managedLLMs: false,
+    gpuInstances: true,
+    subjectToUSLaw: false,
+    comment: "European cloud provider, GPU hosting"
+  },
+  {
+    provider: "Open Telekom Cloud",
+    website: "https://open-telekom-cloud.com",
+    companyHQ: "Germany",
+    hqFlag: "🇩🇪",
+    computeRegions: ["DE", "NL"],
+    regionFlags: ["🇩🇪", "🇳🇱"],
+    managedLLMs: false,
+    gpuInstances: true,
+    subjectToUSLaw: false,
+    comment: "Deutsche Telekom cloud, GDPR compliant"
+  },
+  {
+    provider: "Hetzner",
+    website: "https://www.hetzner.com",
+    companyHQ: "Germany",
+    hqFlag: "🇩🇪",
+    computeRegions: ["DE", "FI"],
+    regionFlags: ["🇩🇪", "🇫🇮"],
+    managedLLMs: false,
+    gpuInstances: true,
+    subjectToUSLaw: false,
+    comment: "Cost-effective German hosting"
+  },
+  {
+    provider: "IONOS Cloud",
+    website: "https://cloud.ionos.com",
+    companyHQ: "Germany",
+    hqFlag: "🇩🇪",
+    computeRegions: ["DE", "ES", "UK"],
+    regionFlags: ["🇩🇪", "🇪🇸", "🇬🇧"],
+    managedLLMs: false,
+    gpuInstances: true,
+    subjectToUSLaw: false,
+    comment: "European cloud infrastructure"
+  },
+  {
+    provider: "Mein LLM",
+    website: "https://mein-llm.de",
+    companyHQ: "Germany",
+    hqFlag: "🇩🇪",
+    computeRegions: ["DE"],
+    regionFlags: ["🇩🇪"],
+    managedLLMs: true,
+    gpuInstances: false,
+    subjectToUSLaw: false,
+    comment: "German-focused LLM service"
+  },
+  {
+    provider: "Cloudiax",
+    website: "https://cloudiax.de",
+    companyHQ: "Germany",
+    hqFlag: "🇩🇪",
+    computeRegions: ["DE"],
+    regionFlags: ["🇩🇪"],
+    managedLLMs: false,
+    gpuInstances: true,
+    subjectToUSLaw: false,
+    comment: "German cloud provider"
+  },
+  {
+    provider: "IBM Cloud",
+    website: "https://www.ibm.com/cloud",
+    companyHQ: "United States",
+    hqFlag: "🇺🇸",
+    computeRegions: ["US", "EU", "APAC"],
+    regionFlags: ["🇺🇸", "🇪🇺", "🌏"],
+    managedLLMs: true,
+    gpuInstances: true,
+    subjectToUSLaw: true,
+    comment: "Watson AI, global infrastructure"
+  },
+  {
+    provider: "Scaleway",
+    website: "https://www.scaleway.com",
+    companyHQ: "France",
+    hqFlag: "🇫🇷",
+    computeRegions: ["FR", "NL", "PL"],
+    regionFlags: ["🇫🇷", "🇳🇱", "🇵🇱"],
+    managedLLMs: false,
+    gpuInstances: true,
+    subjectToUSLaw: false,
+    comment: "European GPU cloud, AI-focused instances"
+  },
+  {
+    provider: "UpCloud",
+    website: "https://upcloud.com",
+    companyHQ: "Finland",
+    hqFlag: "🇫🇮",
+    computeRegions: ["FI", "DE", "NL", "SE", "UK"],
+    regionFlags: ["🇫🇮", "🇩🇪", "🇳🇱", "🇸🇪", "🇬🇧"],
+    managedLLMs: false,
+    gpuInstances: true,
+    subjectToUSLaw: false,
+    comment: "Nordic cloud provider"
+  },
+  {
+    provider: "Exoscale",
+    website: "https://www.exoscale.com",
+    companyHQ: "Switzerland",
+    hqFlag: "🇨🇭",
+    computeRegions: ["CH", "DE", "AT"],
+    regionFlags: ["🇨🇭", "🇩🇪", "🇦🇹"],
+    managedLLMs: false,
+    gpuInstances: true,
+    subjectToUSLaw: false,
+    comment: "Swiss cloud, GDPR compliant"
+  },
+  {
+    provider: "gridscale",
+    website: "https://gridscale.io",
+    companyHQ: "Germany",
+    hqFlag: "🇩🇪",
+    computeRegions: ["DE"],
+    regionFlags: ["🇩🇪"],
+    managedLLMs: false,
+    gpuInstances: true,
+    subjectToUSLaw: false,
+    comment: "German cloud infrastructure"
+  },
+  {
+    provider: "elastx",
+    website: "https://elastx.se",
+    companyHQ: "Sweden",
+    hqFlag: "🇸🇪",
+    computeRegions: ["SE"],
+    regionFlags: ["🇸🇪"],
+    managedLLMs: false,
+    gpuInstances: true,
+    subjectToUSLaw: false,
+    comment: "Swedish cloud provider"
+  },
+  {
+    provider: "Seeweb",
+    website: "https://www.seeweb.it",
+    companyHQ: "Italy",
+    hqFlag: "🇮🇹",
+    computeRegions: ["IT"],
+    regionFlags: ["🇮🇹"],
+    managedLLMs: false,
+    gpuInstances: true,
+    subjectToUSLaw: false,
+    comment: "Italian cloud hosting"
+  },
+  {
+    provider: "Aruba Cloud",
+    website: "https://www.arubacloud.com",
+    companyHQ: "Italy",
+    hqFlag: "🇮🇹",
+    computeRegions: ["IT", "FR", "UK", "PL", "CZ"],
+    regionFlags: ["🇮🇹", "🇫🇷", "🇬🇧", "🇵🇱", "🇨🇿"],
+    managedLLMs: false,
+    gpuInstances: true,
+    subjectToUSLaw: false,
+    comment: "European cloud infrastructure"
+  },
+  {
+    provider: "STACKIT",
+    website: "https://www.stackit.de",
+    companyHQ: "Germany",
+    hqFlag: "🇩🇪",
+    computeRegions: ["DE"],
+    regionFlags: ["🇩🇪"],
+    managedLLMs: false,
+    gpuInstances: true,
+    subjectToUSLaw: false,
+    comment: "Schwarz Group cloud platform"
+  },
+  {
     provider: "OpenAI",
+    website: "https://openai.com",
     companyHQ: "United States",
     hqFlag: "🇺🇸",
     computeRegions: ["US", "EU"],
@@ -33,6 +215,7 @@ const mockProviders: Provider[] = [
   },
   {
     provider: "Anthropic",
+    website: "https://www.anthropic.com",
     companyHQ: "United States",
     hqFlag: "🇺🇸",
     computeRegions: ["US", "EU"],
@@ -43,51 +226,8 @@ const mockProviders: Provider[] = [
     comment: "Claude models, EU region support"
   },
   {
-    provider: "OVHcloud",
-    companyHQ: "France",
-    hqFlag: "🇫🇷",
-    computeRegions: ["FR", "DE", "UK", "PL"],
-    regionFlags: ["🇫🇷", "🇩🇪", "🇬🇧", "🇵🇱"],
-    managedLLMs: false,
-    gpuInstances: true,
-    subjectToUSLaw: false,
-    comment: "European cloud provider, GPU hosting"
-  },
-  {
-    provider: "Scaleway",
-    companyHQ: "France",
-    hqFlag: "🇫🇷",
-    computeRegions: ["FR", "NL", "PL"],
-    regionFlags: ["🇫🇷", "🇳🇱", "🇵🇱"],
-    managedLLMs: false,
-    gpuInstances: true,
-    subjectToUSLaw: false,
-    comment: "European GPU cloud, AI-focused instances"
-  },
-  {
-    provider: "Hetzner",
-    companyHQ: "Germany",
-    hqFlag: "🇩🇪",
-    computeRegions: ["DE", "FI"],
-    regionFlags: ["🇩🇪", "🇫🇮"],
-    managedLLMs: false,
-    gpuInstances: true,
-    subjectToUSLaw: false,
-    comment: "Cost-effective German hosting"
-  },
-  {
-    provider: "RunPod",
-    companyHQ: "United States",
-    hqFlag: "🇺🇸",
-    computeRegions: ["US", "EU"],
-    regionFlags: ["🇺🇸", "🇪🇺"],
-    managedLLMs: false,
-    gpuInstances: true,
-    subjectToUSLaw: true,
-    comment: "GPU cloud, serverless AI compute"
-  },
-  {
     provider: "Together AI",
+    website: "https://www.together.ai",
     companyHQ: "United States",
     hqFlag: "🇺🇸",
     computeRegions: ["US", "EU"],
@@ -98,18 +238,8 @@ const mockProviders: Provider[] = [
     comment: "Open source model hosting"
   },
   {
-    provider: "Replicate",
-    companyHQ: "United States",
-    hqFlag: "🇺🇸",
-    computeRegions: ["US"],
-    regionFlags: ["🇺🇸"],
-    managedLLMs: true,
-    gpuInstances: true,
-    subjectToUSLaw: true,
-    comment: "ML model hosting platform"
-  },
-  {
     provider: "Hugging Face",
+    website: "https://huggingface.co",
     companyHQ: "United States",
     hqFlag: "🇺🇸",
     computeRegions: ["US", "EU"],
@@ -121,6 +251,7 @@ const mockProviders: Provider[] = [
   },
   {
     provider: "Mistral AI",
+    website: "https://mistral.ai",
     companyHQ: "France",
     hqFlag: "🇫🇷",
     computeRegions: ["EU"],
@@ -132,6 +263,7 @@ const mockProviders: Provider[] = [
   },
   {
     provider: "Aleph Alpha",
+    website: "https://www.aleph-alpha.com",
     companyHQ: "Germany",
     hqFlag: "🇩🇪",
     computeRegions: ["DE"],
@@ -143,6 +275,7 @@ const mockProviders: Provider[] = [
   },
   {
     provider: "CoreWeave",
+    website: "https://www.coreweave.com",
     companyHQ: "United States",
     hqFlag: "🇺🇸",
     computeRegions: ["US", "EU"],
@@ -153,18 +286,8 @@ const mockProviders: Provider[] = [
     comment: "GPU cloud infrastructure"
   },
   {
-    provider: "Lambda Labs",
-    companyHQ: "United States",
-    hqFlag: "🇺🇸",
-    computeRegions: ["US"],
-    regionFlags: ["🇺🇸"],
-    managedLLMs: false,
-    gpuInstances: true,
-    subjectToUSLaw: true,
-    comment: "GPU cloud for AI training"
-  },
-  {
     provider: "Genesis Cloud",
+    website: "https://www.genesiscloud.com",
     companyHQ: "Germany",
     hqFlag: "🇩🇪",
     computeRegions: ["DE", "NO"],
@@ -176,6 +299,7 @@ const mockProviders: Provider[] = [
   },
   {
     provider: "AWS",
+    website: "https://aws.amazon.com",
     companyHQ: "United States",
     hqFlag: "🇺🇸",
     computeRegions: ["US", "EU", "APAC"],
@@ -187,6 +311,7 @@ const mockProviders: Provider[] = [
   },
   {
     provider: "Google Cloud",
+    website: "https://cloud.google.com",
     companyHQ: "United States",
     hqFlag: "🇺🇸",
     computeRegions: ["US", "EU", "APAC"],
@@ -198,6 +323,7 @@ const mockProviders: Provider[] = [
   },
   {
     provider: "Azure",
+    website: "https://azure.microsoft.com",
     companyHQ: "United States",
     hqFlag: "🇺🇸",
     computeRegions: ["US", "EU", "APAC"],
@@ -206,39 +332,6 @@ const mockProviders: Provider[] = [
     gpuInstances: true,
     subjectToUSLaw: true,
     comment: "OpenAI models, ML services"
-  },
-  {
-    provider: "Groq",
-    companyHQ: "United States", 
-    hqFlag: "🇺🇸",
-    computeRegions: ["US"],
-    regionFlags: ["🇺🇸"],
-    managedLLMs: true,
-    gpuInstances: false,
-    subjectToUSLaw: true,
-    comment: "High-speed inference chips"
-  },
-  {
-    provider: "Cerebras",
-    companyHQ: "United States",
-    hqFlag: "🇺🇸", 
-    computeRegions: ["US"],
-    regionFlags: ["🇺🇸"],
-    managedLLMs: true,
-    gpuInstances: false,
-    subjectToUSLaw: true,
-    comment: "Wafer-scale AI processors"
-  },
-  {
-    provider: "Paperspace",
-    companyHQ: "United States",
-    hqFlag: "🇺🇸",
-    computeRegions: ["US", "EU"],
-    regionFlags: ["🇺🇸", "🇪🇺"],
-    managedLLMs: false,
-    gpuInstances: true,
-    subjectToUSLaw: true,
-    comment: "GPU cloud, Gradient platform"
   }
 ]
 
@@ -269,7 +362,7 @@ export const ProvidersTable = () => {
     return filtered.sort((a, b) => {
       const aValue = a[sortKey]
       const bValue = b[sortKey]
-      
+
       let comparison = 0
       if (typeof aValue === 'string' && typeof bValue === 'string') {
         comparison = aValue.localeCompare(bValue)
@@ -278,7 +371,7 @@ export const ProvidersTable = () => {
       } else if (Array.isArray(aValue) && Array.isArray(bValue)) {
         comparison = aValue.length - bValue.length
       }
-      
+
       return sortDirection === 'asc' ? comparison : -comparison
     })
   }, [filter, sortKey, sortDirection])
@@ -452,7 +545,17 @@ export const ProvidersTable = () => {
             <TableBody>
               {filteredAndSortedProviders.map((provider, index) => (
                 <TableRow key={index}>
-                  <TableCell className="font-medium">{provider.provider}</TableCell>
+                  <TableCell className="font-medium">
+                    <a
+                      href={provider.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1 text-blue-600 hover:text-blue-800 hover:underline"
+                    >
+                      {provider.provider}
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
                       <span className="text-lg">{provider.hqFlag}</span>
