@@ -3,7 +3,8 @@ import { TrustChips } from "@/components/TrustChips"
 import { RuntimeCard } from "@/components/RuntimeCard"
 import { ComparisonTable } from "@/components/ComparisonTable"
 import { ProvidersTable } from "@/components/ProvidersTable"
-import { ArrowRight, Users, FileText, MessageCircle, BarChart3 } from "lucide-react"
+import { Card, CardContent } from "@/components/ui/card"
+import { ArrowRight, Users, FileText, MessageCircle, BarChart3, Database, ShieldCheck, Ban, Zap, Sprout, Lock } from "lucide-react"
 
 const mockRuntimes = [
   {
@@ -69,32 +70,73 @@ const Index = () => {
             Why run your LLM in the EU?
           </h2>
 
-          <ul className="text-left max-w-2xl mx-auto mb-8 space-y-3 text-lg text-muted-foreground">
-            <li className="flex items-start gap-3">
-              <span className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
-              <span>Ensure <strong>data residency</strong> within the European Union</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
-              <span>Maintain <strong>GDPR compliance</strong> and prepare for <strong>AI Act</strong> requirements</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
-              <span>Avoid exposure to <strong>U.S. CLOUD Act</strong> jurisdiction, if relevant</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
-              <span>Benefit from <strong>lower latency</strong> for European users</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
-              <span>Support the <strong>European AI ecosystem</strong> and local innovation</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
-              <span>Preserve <strong>data sovereignty</strong> while accessing <strong>state-of-the-art AI models</strong></span>
-            </li>
-          </ul>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 max-w-5xl mx-auto">
+            <Card className="text-center">
+              <CardContent className="pt-6">
+                <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
+                  <Database className="h-6 w-6 text-primary" />
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  Ensure <strong>data residency</strong> within the European Union
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center">
+              <CardContent className="pt-6">
+                <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
+                  <ShieldCheck className="h-6 w-6 text-primary" />
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  Maintain <strong>GDPR compliance</strong> and prepare for <strong>AI Act</strong> requirements
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center">
+              <CardContent className="pt-6">
+                <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
+                  <Ban className="h-6 w-6 text-primary" />
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  Avoid exposure to <strong>U.S. CLOUD Act</strong> jurisdiction, if relevant
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center">
+              <CardContent className="pt-6">
+                <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
+                  <Zap className="h-6 w-6 text-primary" />
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  Benefit from <strong>lower latency</strong> for European users
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center">
+              <CardContent className="pt-6">
+                <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
+                  <Sprout className="h-6 w-6 text-primary" />
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  Support the <strong>European AI ecosystem</strong> and local innovation
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center">
+              <CardContent className="pt-6">
+                <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
+                  <Lock className="h-6 w-6 text-primary" />
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  Preserve <strong>data sovereignty</strong> while accessing <strong>state-of-the-art AI models</strong>
+                </p>
+              </CardContent>
+            </Card>
+          </div>
 
           {/* Compliance Badges */}
           <div className="flex flex-wrap justify-center gap-3">
