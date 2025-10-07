@@ -70,6 +70,10 @@ const Index = () => {
             Why run your LLM in the EU?
           </h2>
 
+          <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
+            Whether by choice or legal requirement, many organizations now keep their AI workloads in the EU to ensure compliance, lower latency, and maintain control over their data.
+          </p>
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
             <div className="text-center">
               <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
@@ -120,24 +124,6 @@ const Index = () => {
             </div>
           </div>
 
-          {/* Compliance Badges */}
-          <div className="flex flex-wrap justify-center gap-3">
-            <div className="px-4 py-2 bg-muted/50 text-muted-foreground rounded-full text-sm font-medium border border-border">
-              GDPR
-            </div>
-            <div className="px-4 py-2 bg-muted/50 text-muted-foreground rounded-full text-sm font-medium border border-border">
-              AI Act
-            </div>
-            <div className="px-4 py-2 bg-muted/50 text-muted-foreground rounded-full text-sm font-medium border border-border">
-              Data Residency
-            </div>
-            <div className="px-4 py-2 bg-muted/50 text-muted-foreground rounded-full text-sm font-medium border border-border">
-              Low Latency
-            </div>
-            <div className="px-4 py-2 bg-muted/50 text-muted-foreground rounded-full text-sm font-medium border border-border">
-              EU Sovereignty
-            </div>
-          </div>
         </div>
       </section>
 
@@ -153,51 +139,6 @@ const Index = () => {
         </div>
 
         <ProvidersTable />
-      </section>
-
-
-      {/* How We Verify */}
-      <section className="container mx-auto px-4 py-16">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-6">
-            How We Verify
-          </h2>
-          <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Our methodology combines public documentation analysis, Data Processing Agreements (DPAs) review,
-            and community submissions to ensure accuracy and transparency.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-            <div className="text-center">
-              <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-lg flex items-center justify-center">
-                <FileText className="h-6 w-6 text-primary" />
-              </div>
-              <h3 className="font-heading font-semibold text-lg mb-2">Public Docs</h3>
-              <p className="text-muted-foreground text-sm">Official documentation and compliance statements</p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-12 h-12 mx-auto mb-4 bg-accent/10 rounded-lg flex items-center justify-center">
-                <BarChart3 className="h-6 w-6 text-accent" />
-              </div>
-              <h3 className="font-heading font-semibold text-lg mb-2">DPA Analysis</h3>
-              <p className="text-muted-foreground text-sm">Data Processing Agreements and GDPR compliance</p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-12 h-12 mx-auto mb-4 bg-success/10 rounded-lg flex items-center justify-center">
-                <Users className="h-6 w-6 text-success" />
-              </div>
-              <h3 className="font-heading font-semibold text-lg mb-2">Community</h3>
-              <p className="text-muted-foreground text-sm">Verified submissions from the community</p>
-            </div>
-          </div>
-
-          <Button variant="accent" size="lg">
-            <MessageCircle className="mr-2 h-5 w-5" />
-            Contribute a Vendor
-          </Button>
-        </div>
       </section>
 
       {/* Company Promotion */}
