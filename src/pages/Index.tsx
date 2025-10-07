@@ -98,40 +98,22 @@ const Index = () => {
 
           {/* Compliance Badges */}
           <div className="flex flex-wrap justify-center gap-3">
-            <div className="px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium border border-primary/20">
+            <div className="px-4 py-2 bg-muted/50 text-muted-foreground rounded-full text-sm font-medium border border-border">
               GDPR
             </div>
-            <div className="px-4 py-2 bg-accent/10 text-accent rounded-full text-sm font-medium border border-accent/20">
+            <div className="px-4 py-2 bg-muted/50 text-muted-foreground rounded-full text-sm font-medium border border-border">
               AI Act
             </div>
-            <div className="px-4 py-2 bg-success/10 text-success rounded-full text-sm font-medium border border-success/20">
+            <div className="px-4 py-2 bg-muted/50 text-muted-foreground rounded-full text-sm font-medium border border-border">
               Data Residency
             </div>
-            <div className="px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium border border-primary/20">
+            <div className="px-4 py-2 bg-muted/50 text-muted-foreground rounded-full text-sm font-medium border border-border">
               Low Latency
             </div>
             <div className="px-4 py-2 bg-muted/50 text-muted-foreground rounded-full text-sm font-medium border border-border">
               EU Sovereignty
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Featured Runtimes */}
-      <section className="container mx-auto px-4 py-16">
-        <div className="text-center mb-12">
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Featured EU Runtimes
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Not sure which provider to choose? We have highlighted three proven options to consider when getting started.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {mockRuntimes.map((runtime, index) => (
-            <RuntimeCard key={index} {...runtime} />
-          ))}
         </div>
       </section>
 
@@ -149,21 +131,6 @@ const Index = () => {
         <ProvidersTable />
       </section>
 
-      {/* Model Comparison Teaser */}
-      <section className="container mx-auto px-4 py-16">
-        <div className="text-center mb-12">
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Model Comparison
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Compare performance, pricing, and availability across EU-hosted models
-          </p>
-        </div>
-
-        <div className="max-w-4xl mx-auto">
-          <ComparisonTable />
-        </div>
-      </section>
 
       {/* How We Verify */}
       <section className="container mx-auto px-4 py-16">
@@ -210,7 +177,7 @@ const Index = () => {
       </section>
 
       {/* Company Promotion */}
-      <section className="container mx-auto px-4 py-16">
+      <section className="container mx-auto px-4 py-16" >
         <div className="max-w-4xl mx-auto">
           <div className="bg-gradient-subtle/50 backdrop-blur-sm rounded-2xl p-8 shadow-elegant border border-border/20">
             <div className="flex flex-col md:flex-row items-center gap-8">
@@ -218,22 +185,22 @@ const Index = () => {
               <div className="flex-shrink-0">
                 <div className="w-24 h-24 bg-muted/50 rounded-xl border border-border/30 flex items-center justify-center">
                   <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                    <span className="text-primary font-bold text-xl">[C]</span>
+                    <span className="text-primary font-bold text-xl">[T]</span>
                   </div>
                 </div>
               </div>
 
               {/* Content */}
-              <div className="flex-1 text-center md:text-left">
+              <div className="flex-1 text-center md:text-left" >
                 <h3 className="font-heading text-2xl font-bold text-foreground mb-4">
                   Need help with Cloud & AI?
                 </h3>
                 <p className="text-muted-foreground mb-6 text-lg leading-relaxed">
-                  [Company Name] maintains this knowledge base and also supports organizations with practical cloud and AI consulting across Europe.
+                  The team at <a href="https://they-consulting.de">they Consulting</a> maintains this knowledge base. We support organizations both large and small with practical cloud and AI consulting across Europe.
                 </p>
                 <Button variant="outline" size="lg" className="group" asChild>
-                  <a href="#" target="_blank" rel="noopener noreferrer">
-                    Learn more at [Company Name]
+                  <a href="https://they-consulting.de" target="_blank" rel="noopener noreferrer">
+                    Learn more at they-consulting.de
                     <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                   </a>
                 </Button>
@@ -251,26 +218,11 @@ const Index = () => {
               EU LLM Hosting Tracker
             </h3>
             <p className="text-muted-foreground mb-6 max-w-md mx-auto">
-              Open, community-driven knowledge base for EU data residency in AI.
+              Open knowledge base for EU data residency in AI.
             </p>
 
-            <div className="flex flex-wrap justify-center gap-6 text-sm">
-              <button className="text-muted-foreground hover:text-primary transition-colors">
-                About
-              </button>
-              <button className="text-muted-foreground hover:text-primary transition-colors">
-                Methodology
-              </button>
-              <button className="text-muted-foreground hover:text-primary transition-colors">
-                Contact
-              </button>
-              <button className="text-muted-foreground hover:text-primary transition-colors">
-                Update Log
-              </button>
-            </div>
-
             <div className="mt-6 pt-6 border-t border-border text-xs text-muted-foreground">
-              <p>Community-maintained • Open source • Updated regularly</p>
+              <p>Maintained by <a href="https://they-consulting.de" target="_blank">they Consulting</a></p>
             </div>
           </div>
         </div>

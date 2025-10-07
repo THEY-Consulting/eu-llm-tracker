@@ -1,11 +1,11 @@
 import { Badge } from "@/components/ui/badge"
-import { Shield, Database, Users } from "lucide-react"
+import { Link, Gift, Calendar } from "lucide-react"
 
 export const TrustChips = () => {
   const chips = [
-    { icon: Users, label: "Open" },
-    { icon: Shield, label: "Verified sources" },
-    { icon: Database, label: "GDPR focus" },
+    { icon: Gift, label: "Free" },
+    { icon: Link, label: "Sources linked" },
+    { icon: Calendar, label: "Updated regularly" },
   ]
 
   return (
