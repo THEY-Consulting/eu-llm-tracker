@@ -32,7 +32,7 @@ const mockProviders: Provider[] = [
     managedLLMs: true,
     gpuInstances: false,
     subjectToUSLaw: false,
-    comment: "Own LLM family, Pharia models, no public account creation",
+    comment: "Own LLM family, Pharia models, focus on business partnerships",
     links: []
   },
   {
@@ -214,7 +214,7 @@ const mockProviders: Provider[] = [
     managedLLMs: false,
     gpuInstances: true,
     subjectToUSLaw: false,
-    comment: "Swedish cloud provider",
+    comment: "Swedish cloud provider offering GPU instances",
     links: []
   },
   {
