@@ -148,20 +148,11 @@ const Index = () => {
         </div>
 
         <ProvidersTable />
-        
+
         <div className="max-w-4xl mx-auto mt-8">
-          <div className="bg-muted/50 rounded-lg p-6 border border-border/50">
+          <div className=" p-6  border-border/50">
             <p className="text-sm text-muted-foreground leading-relaxed">
-              <strong className="text-foreground">Disclaimer:</strong> The information provided here is based on publicly available research and is intended for informational purposes. For critical business decisions, we recommend verifying the current status directly with the providers. If you spot any errors or notice an important vendor is missing, we invite you to contribute via our{" "}
-              <a 
-                href="https://github.com/THEY-Consulting/eu-llm-tracker" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-primary hover:underline inline-flex items-center gap-1"
-              >
-                GitHub repository
-                <Github className="h-3 w-3" />
-              </a>.
+              <strong className="text-foreground">Disclaimer:</strong> The information provided here is based on publicly available research and is intended for informational purposes. For critical business decisions, we recommend verifying the current status directly with the providers.
             </p>
           </div>
 
@@ -203,7 +194,7 @@ const Index = () => {
                   Need help with Cloud & AI?
                 </h3>
                 <p className="text-muted-foreground mb-6 text-lg leading-relaxed">
-                  The team at <a href="https://they-consulting.de">they Consulting</a> maintains this knowledge base. We support organizations both large and small with practical cloud and AI consulting across Europe.
+                  Our team at <a href="https://they-consulting.de" className="underline">they consulting</a> maintains this knowledge base. We support organizations both large and small with practical cloud and AI consulting across Europe. Reach out to discover how we may be able to help you.
                 </p>
                 <Button variant="outline" size="lg" className="group" asChild>
                   <a href="https://they-consulting.de" target="_blank" rel="noopener noreferrer">
@@ -230,7 +221,7 @@ const Index = () => {
 
             <div className="mt-6 pt-6 border-t border-border text-xs text-muted-foreground">
               <p>
-                Maintained by <a href="https://they-consulting.de" target="_blank">they Consulting</a> • <a href="https://www.they-consulting.de/impressum-datenschutz.html">Imprint</a>
+                Maintained by <a href="https://they-consulting.de" target="_blank">they consulting</a> • <a href="https://www.they-consulting.de/impressum-datenschutz.html">Imprint</a>
               </p>
             </div>
           </div>
