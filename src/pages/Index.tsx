@@ -4,7 +4,7 @@ import { RuntimeCard } from "@/components/RuntimeCard"
 import { ComparisonTable } from "@/components/ComparisonTable"
 import { ProvidersTable } from "@/components/ProvidersTable"
 import { Card, CardContent } from "@/components/ui/card"
-import { ArrowRight, Users, FileText, MessageCircle, BarChart3, Database, ShieldCheck, Ban, Zap, Sprout, Lock } from "lucide-react"
+import { ArrowRight, Users, FileText, MessageCircle, BarChart3, Database, ShieldCheck, Ban, Zap, Sprout, Lock, Github } from "lucide-react"
 import theyLogo from "@/assets/they-consulting-logo.png"
 
 const mockRuntimes = [
@@ -60,8 +60,11 @@ const Index = () => {
               Browse EU Runtimes
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
-            <Button variant="outline" size="lg" className="text-lg px-8 py-4">
-              Contribute Data
+            <Button variant="outline" size="lg" className="text-lg px-8 py-4" asChild>
+              <a href="https://github.com/THEY-Consulting/eu-llm-tracker" target="_blank" rel="noopener noreferrer">
+                <Github className="mr-2 h-5 w-5" />
+                Contribute Data
+              </a>
             </Button>
           </div>
 
