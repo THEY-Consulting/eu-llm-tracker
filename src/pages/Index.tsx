@@ -51,9 +51,9 @@ const Index = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <Button 
-              variant="hero" 
-              size="lg" 
+            <Button
+              variant="hero"
+              size="lg"
               className="text-lg px-8 py-4"
               onClick={() => document.getElementById('providers')?.scrollIntoView({ behavior: 'smooth' })}
             >
@@ -154,9 +154,9 @@ const Index = () => {
             <div className="flex flex-col md:flex-row items-center gap-8">
               {/* Logo space */}
               <div className="flex-shrink-0">
-                <img 
-                  src={theyLogo} 
-                  alt="they Consulting logo" 
+                <img
+                  src={theyLogo}
+                  alt="they Consulting logo"
                   className="w-24 h-24 rounded-xl"
                 />
               </div>
@@ -193,7 +193,9 @@ const Index = () => {
             </p>
 
             <div className="mt-6 pt-6 border-t border-border text-xs text-muted-foreground">
-              <p>Maintained by <a href="https://they-consulting.de" target="_blank">they Consulting</a></p>
+              <p>
+                Maintained by <a href="https://they-consulting.de" target="_blank">they Consulting</a> • <a href="https://www.they-consulting.de/impressum-datenschutz.html">Imprint</a>
+              </p>
             </div>
           </div>
         </div>
