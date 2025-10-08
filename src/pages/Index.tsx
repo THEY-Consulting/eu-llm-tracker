@@ -148,6 +148,23 @@ const Index = () => {
         </div>
 
         <ProvidersTable />
+        
+        <div className="max-w-4xl mx-auto mt-8">
+          <div className="bg-muted/50 rounded-lg p-6 border border-border/50">
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              <strong className="text-foreground">Disclaimer:</strong> The information provided here is based on publicly available research and is intended for informational purposes. For critical business decisions, we recommend verifying the current status directly with the providers. If you spot any errors or notice an important vendor is missing, we invite you to contribute via our{" "}
+              <a 
+                href="https://github.com/THEY-Consulting/eu-llm-tracker" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-primary hover:underline inline-flex items-center gap-1"
+              >
+                GitHub repository
+                <Github className="h-3 w-3" />
+              </a>.
+            </p>
+          </div>
+        </div>
       </section>
 
       {/* Company Promotion */}
