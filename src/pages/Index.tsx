@@ -165,7 +165,7 @@ const Index = () => {
             </p>
           </div>
 
-          <div className="bg-card rounded-lg p-6 border border-border mt-6 text-center">
+          <div className="border-t border-b border-border/50 py-8 mt-8 text-center">
             <h3 className="font-heading font-semibold text-lg text-foreground mb-3">
               Help Keep This Resource Accurate
             </h3>
