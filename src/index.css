@@ -26,7 +26,7 @@ All colors MUST be HSL.
     /* EU Blue primary system */
     --primary: 222 92% 55%;
     --primary-foreground: 0 0% 100%;
-    --primary-hover: 222 92% 50%;
+    --primary-hover: 222 70% 48%;
     --primary-glow: 222 92% 55% / 0.15;
 
     /* Mint accent system */
