@@ -1,73 +1,72 @@
-# Welcome to your Lovable project
+# EU LLM Tracker
 
-## Project info
+A simple knowledge base for LLM hosting providers with a focus on European data residency. This repository contains both the provider database and the website code for tracking AI and LLM hosting services that offer European data center options.
 
-**URL**: https://lovable.dev/projects/98e4f004-bd25-4f71-8e9c-8d9ac0cd678a
+## How to Contribute
 
-## How can I edit this code?
+We welcome contributions to help keep this database accurate and comprehensive!
 
-There are several ways of editing your application.
+### Adding or Updating Providers
 
-**Use Lovable**
+If you want to add a new vendor or report an issue with existing provider information:
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/98e4f004-bd25-4f71-8e9c-8d9ac0cd678a) and start prompting.
+1. **Open a GitHub Issue** with the following information:
 
-Changes made via Lovable will be committed automatically to this repo.
+   - Provider name and website
+   - Link to documentation showing European data center availability
+   - Any corrections to existing provider data
 
-**Use your preferred IDE**
+2. **Provider Requirements**:
+   - Must offer AI or LLM hosting services
+   - Must have data centers or hosting options in Europe
+   - We do not track global vendors that only offer US-based hosting
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Reporting Issues
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+Found incorrect information? Please open an issue with:
 
-Follow these steps:
+- The provider name
+- What information is incorrect
+- Links to correct information if available
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+## Development Setup
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+This website is built with React, TypeScript, and Vite. Follow these steps to run it locally:
 
-# Step 3: Install the necessary dependencies.
-npm i
+### Prerequisites
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+- Node.js (recommended: install with [nvm](https://github.com/nvm-sh/nvm#installing-and-updating))
+- npm (comes with Node.js)
+
+### Local Development
+
+```bash
+# Clone the repository
+git clone https://github.com/THEY-Consulting/eu-llm-tracker.git
+
+# Navigate to the project directory
+cd eu-llm-tracker
+
+# Install dependencies
+npm install
+
+# Start the development server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The website will be available at `http://localhost:8080`
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Available Scripts
 
-**Use GitHub Codespaces**
+- `npm run dev` - Start development server with hot reload
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build locally
+- `npm run lint` - Run ESLint for code quality
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+### Tech Stack
 
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/98e4f004-bd25-4f71-8e9c-8d9ac0cd678a) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+- **Frontend**: React 18 with TypeScript
+- **Build Tool**: Vite
+- **Styling**: Tailwind CSS
+- **UI Components**: shadcn/ui (Radix UI primitives)
+- **Icons**: Lucide React
