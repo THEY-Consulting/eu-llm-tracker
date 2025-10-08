@@ -164,6 +164,22 @@ const Index = () => {
               </a>.
             </p>
           </div>
+
+          <div className="bg-card rounded-lg p-6 border border-border mt-6 text-center">
+            <h3 className="font-heading font-semibold text-lg text-foreground mb-3">
+              Help Keep This Resource Accurate
+            </h3>
+            <p className="text-muted-foreground mb-4 max-w-2xl mx-auto">
+              This is a community-driven project. Know of a provider we missed? Found outdated information? Your contributions help everyone make better decisions.
+            </p>
+            <Button variant="outline" size="default" className="group" asChild>
+              <a href="https://github.com/THEY-Consulting/eu-llm-tracker" target="_blank" rel="noopener noreferrer">
+                <Github className="mr-2 h-4 w-4" />
+                Contribute on GitHub
+                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </a>
+            </Button>
+          </div>
         </div>
       </section>
 
