@@ -115,7 +115,7 @@ const mockProviders: Provider[] = [
   },
   {
     provider: "Mein LLM",
-    website: "https://mein-llm.de",
+    website: "https://meinllm.de",
     companyHQ: "Germany",
     hqFlag: "🇩🇪",
     computeRegions: ["DE"],
